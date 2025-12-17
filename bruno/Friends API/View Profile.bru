@@ -1,0 +1,33 @@
+meta {
+  name: View Profile
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{base_url}}/friends/view-profile
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+docs {
+  # View Profile
+  
+  Get the current user's profile information. Requires authentication via JWT token.
+  
+  **Expected Response (200):**
+  ```json
+  {
+    "username": "johndoe",
+    "firstName": "John",
+    "lastName": "Doe"
+  }
+  ```
+  
+  **Note:** Make sure to run the Login request first to obtain a valid token.
+}
+

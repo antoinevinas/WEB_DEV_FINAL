@@ -1,0 +1,6 @@
+node_modules/
+friends.db
+friends.db-journal
+.env
+.DS_Store
+

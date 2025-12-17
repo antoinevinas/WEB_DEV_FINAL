@@ -1,0 +1,45 @@
+meta {
+  name: Login
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/friends/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "johndoe",
+    "password": "password123"
+  }
+}
+
+script:post-response {
+  const res = bru.getResponse();
+  const status = res.getStatus();
+  const body = res.getBody();
+  
+  if (status === 200 && body && body.token) {
+    bru.setVar("token", body.token);
+  }
+}
+
+docs {
+  # Login
+  
+  Authenticate user with username and password.
+  
+  Returns a JWT token on successful authentication.
+  
+  **Expected Response (200):**
+  ```json
+  {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  }
+  ```
+  
+  The token is automatically saved to the `token` variable and can be used in subsequent requests.
+}

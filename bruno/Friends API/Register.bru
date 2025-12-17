@@ -1,0 +1,82 @@
+meta {
+  name: Register
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/friends/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "Enzo",
+    "password": "Doria",
+    "firstName": "Enzo",
+    "lastName": "Doria"
+  }
+}
+
+docs {
+  # Register User
+  
+  Register a new user with username, password, firstName, and lastName.
+  
+  The password will be automatically hashed before storage.
+  
+  **Expected Response (201):**
+  ```json
+  {
+    "message": "User registered successfully",
+    "username": "johndoe"
+  }
+  ```
+}
+
+example {
+  name: happy
+  
+  request: {
+    url: {{base_url}}/friends/register
+    method: POST
+    mode: json
+    body:json: {
+      {
+        "username": "Enzo",
+        "password": "Doria",
+        "firstName": "Enzo",
+        "lastName": "Doria"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      x-powered-by: Express
+      access-control-allow-origin: *
+      content-type: application/json; charset=utf-8
+      content-length: 60
+      etag: W/"3c-Y1ulfiO/XjxeLtnPx3eITeDL0rk"
+      date: Wed, 17 Dec 2025 00:18:19 GMT
+      connection: keep-alive
+      keep-alive: timeout=5
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "message": "User registered successfully",
+          "username": "Enzo"
+        }
+      '''
+    }
+  }
+}

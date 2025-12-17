@@ -1,0 +1,39 @@
+meta {
+  name: Edit Profile
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{base_url}}/friends/edit-profile
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "firstName": "Jane",
+    "lastName": "Smith"
+  }
+}
+
+docs {
+  # Edit Profile
+  
+  Update user profile information. Requires authentication via JWT token.
+  
+  You can update any combination of: password, firstName, lastName.
+  
+  **Expected Response (200):**
+  ```json
+  {
+    "message": "Profile updated successfully"
+  }
+  ```
+  
+  **Note:** Make sure to run the Login request first to obtain a valid token.
+}
